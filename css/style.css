@@ -6,24 +6,33 @@
 
 body{
     
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    justify-content: center;
     font-family: sans-serif;
     background-color: rgb(255, 246, 246);
-
 }
+
+/* Start To Navigation Bar Style */
 
 .bar{
     display: flex;
     justify-content: space-around;
     width: 100%;
+
+    position: fixed;
+    top: 2px;
+    direction: rtl;
+
 }
 
 .bar ul{
     list-style: none;
     display: flex;
-    justify-content: space-evenly;
+    justify-content: space-between;
     align-items: center;
     background-color: white;
-    border-radius: 30px;
     width: 80%;
     height: 70px;
 
@@ -41,23 +50,111 @@ body{
      text-decoration: none;
      color: black;
      gap: 10px;
+     border: none;
+     background-color: white;
+     cursor: pointer;
 }
 
-#menu-icon{
-    text-decoration: none;
+.nav-Btn{
+    background-color: rgba(138, 224, 237, 0.596);
+    color: black;
+    border-radius: 10px;
+    padding-left: 20px;
+    padding-right: 22px;
+    padding-top: 10px;
+    padding-bottom: 12px;
+}
+
+.nav-link span{
+    margin-top: 5px;
+     font-size: 14px;
+
+}
+
+/* #menue icon الستايل  ده هيشتغل في حالة لما يكون العرض اقل من 767 */
+
+
+
+.menue-link{
+    background-color: white;
+    border: none;
+    cursor: pointer;
+
 }
 
 .menu-bar-mobile-screens{
     display: none;
+    width: 15%;
 }
 
 
 
+.menue{
+    width: 100%;
+}
+
+
+footer{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    bottom: 0px;
+}
+
+.mobile-bar{
+    width: 100%;
+    height: 90px;
+    background-color: white;
+
+}
+
+.mobile-bar ul{
+    display: flex;
+    list-style: none;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 90%;
+}
+
+.mobile-bar ul .nav-item .nav-link{
+    display: flex;
+    flex-direction: column;
+    text-justify: auto;
+
+}
+
+.mobile-bar ul .nav-item .nav-link .nav-icon{
+    width: 20px;
+    height: 20px;
+}
+
+.mobile-bar ul .nav-item .nav-link span{
+    font-size: 10px;
+}
+
 /* Mobile bars */
 @media (max-width: 767px){
 
+    *{
+        margin-top: 0%;
+
+    }
+    .mobile-bar{
+        display: flex;
+    }
+    .mobile-bar .nav-item{
+        display: flex;
+    }
+    footer{
+        display: flex;
+    }
+
     .nav-item{
         display: none;
+    }
+    .bar ul .logo{
+        font-size: 15px;
     }
 
     .menu-bar-mobile-screens{
@@ -68,18 +165,27 @@ body{
         width: 100%;
         justify-content: space-between;
         padding: 0 40px;
+        border-radius: 0px;
     }
+
 }
 /* Tablet bar */
 @media (min-width: 768px) and (max-width: 1023px) {
-    .bar ul{
-        width: 100%;
-        padding: 0px 10px;
-        border-radius: 22px;
+    .bar ul .logo{
+        font-size: 15px;
     }
-    .nav-link{
+    .bar ul{
+        width: 95%;
+        padding: 0px 10px;
+        border-radius: 15px;
+    }
+    .nav-link span{
         font-size: 12px;
         font-weight: bold;
+    }
+    .nav-icon{
+        width: 22px;
+        height: 22px;
     }
 }
 
@@ -96,10 +202,76 @@ body{
     }
 }
 
-/* java script classes */
+/* End */
 
-.active-btn{
-    padding: 15px;
-    background-color: lightblue;
-    border-radius: 12px;
+/* ----------------------------------------------- */
+
+
+/* Up Btn */
+
+.up-Btn{
+    background-color: rgb(40, 161, 252);
+    padding: 20px;
+    border-radius: 10px;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    color: white;
+    font-weight: bold;
+    border: none;
+    display: none;
+    text-align: center;
 }
+
+/* Greeting Mesage style */
+
+.Top{
+    display: flex;
+    flex-direction: column;
+}
+
+.Greeting-message-container{
+    width: 100%;
+    height: 20px;
+    padding-left: 10%;
+    margin-top: 20px;
+}
+
+.Greeting-message ,
+.Greeting-message span{
+    font-size: 20px;
+    color: rgb(0, 145, 255);
+}
+
+
+
+/* Mobile Greeting Message */
+@media (max-width: 767px){
+
+    .Greeting-message-container{
+        display: flex;
+        justify-content: flex-start;
+        padding-left: 19%;
+    }
+    .Greeting-message ,
+    .Greeting-message span{
+        font-size: 20px;
+        font-weight: bold;
+    }
+}
+
+/* Tablet Greeting Messge */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .Greeting-message-container{
+        padding-left: 12%;
+    }
+}
+
+/* Desktop & Laptop Greeting Message */
+@media (min-width: 1024px) {
+    .Greeting-message-container{
+        padding-left: 13%;
+    }
+}
+
+
